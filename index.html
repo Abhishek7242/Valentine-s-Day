@@ -694,7 +694,8 @@
 
           <div class="card-gif">
             <img
-              src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydWk3aWt0YTMydnZzOHE2MHNlcGE1bmpycGI1NjFqZHBxM3RpNGRkYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xOvhMKk3EyS1LKQtkK/200.gif"
+              id="cardGif"
+              src="https://media.giphy.com/media/xOvhMKk3EyS1LKQtkK/200w.gif"
               alt="Romantic hearts"
             />
           </div>
@@ -739,6 +740,7 @@
       const quoteEl = document.getElementById("quote");
       const btnYes = document.getElementById("btnYes");
       const btnNo = document.getElementById("btnNo");
+      const cardGifImg = document.getElementById("cardGif");
       const proposalEl = document.querySelector(".proposal");
       const successEl = document.getElementById("success");
 
@@ -786,6 +788,24 @@
         '"My favourite sound is your laugh."',
         '"I want all your days. And all your nights."',
         '"You turned my life into something beautiful."',
+      ];
+
+      const emotionalGifs = [
+        "https://media.giphy.com/media/xOvhMKk3EyS1LKQtkK/200w.gif",
+        "https://media.tenor.com/YNqzKzPOLTsAAAAM/emote.gif",
+        "https://media.tenor.com/8gpiAXKK8nwAAAAM/cute-sad-bear-cute-sad.gif",
+        "https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyNDVhMXdrZmNtY2cyeXR5bmZzZGp6YzVmcGI0N2U5MTdndnF4YmN5ZyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xoS0iCAbO1yCUMv6iu/source.gif",
+        "https://media.giphy.com/media/26u4cqiYI30juCOGY/200w.gif",
+        "https://media.giphy.com/media/3o7TKsQ82Q2OoqT2sQ/200w.gif",
+        "https://media.giphy.com/media/5GoVLqeAoCq6M/200w.gif",
+        "https://media.giphy.com/media/111ebonMs90YLu/200w.gif",
+        "https://media.giphy.com/media/12hGS7LrW2D2ac/200w.gif",
+        "https://media.giphy.com/media/l0MYt5jPR6QX5nqF2/200w.gif",
+        "https://media.giphy.com/media/3o85xG0QzB1LLQ7Yso/200w.gif",
+        "https://media4.giphy.com/media/v1.Y2lkPTZjMDliOTUydzdvZ20zZTFuanN5NGhkeHR3dGhsOHFuajN1bzVuaWllNGcydTZpeCZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/fvN5KrNcKKUyX7hNIA/source.gif",
+        "https://i.pinimg.com/originals/10/f6/97/10f697eb4407091c8eff4e5dccba1430.gif",
+        "https://media.tenor.com/BxibqUT9-I0AAAAM/dudu-flower.gif",
+        "https://media.tenor.com/uBQM6iJ_hsgAAAAM/hug-cute.gif",
       ];
 
       const followUpQuestions = [
@@ -908,6 +928,13 @@
           followUpQuestions.length - 1,
         );
         questionEl.textContent = followUpQuestions[questionIndex];
+
+        if (cardGifImg) {
+          const idx = noCount % emotionalGifs.length;
+          const url = emotionalGifs[idx];
+          cardGifImg.src =
+            url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+        }
 
         setRandomQuote();
 
