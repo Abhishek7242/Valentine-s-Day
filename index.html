@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crush 💕 — Will you be my Valentine?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          160deg,
+          #0f0508 0%,
+          #1a0a0e 25%,
+          #2d1520 50%,
+          #1a0a0e 75%,
+          #0f0508 100%
+        );
+        font-family: "Quicksand", sans-serif;
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 18px;
+        opacity: 0.12;
+        animation: float 8s ease-in-out infinite;
+      }
+
+      .heart:nth-child(1) {
+        left: 8%;
+        animation-delay: 0s;
+      }
+      .heart:nth-child(2) {
+        left: 22%;
+        animation-delay: 1.2s;
+      }
+      .heart:nth-child(3) {
+        left: 38%;
+        animation-delay: 2.4s;
+      }
+      .heart:nth-child(4) {
+        left: 55%;
+        animation-delay: 0.6s;
+      }
+      .heart:nth-child(5) {
+        left: 72%;
+        animation-delay: 1.8s;
+      }
+      .heart:nth-child(6) {
+        left: 88%;
+        animation-delay: 3s;
+      }
+      .heart:nth-child(7) {
+        left: 15%;
+        animation-delay: 4s;
+      }
+      .heart:nth-child(8) {
+        left: 65%;
+        animation-delay: 2s;
+      }
+      .heart:nth-child(9) {
+        left: 45%;
+        animation-delay: 3.5s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        8% {
+          opacity: 0.12;
+        }
+        92% {
+          opacity: 0.12;
+        }
+        100% {
+          transform: translateY(-80px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .container {
+        z-index: 1;
+        padding: 1.5rem;
+        max-width: 95vw;
+      }
+
+      .quote-banner {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        min-height: 2.8rem;
+        animation: fadeInDown 1s ease;
+      }
+
+      .quote-banner p {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1rem, 2.8vw, 1.35rem);
+        color: #e8b4bc;
+        font-style: italic;
+        line-height: 1.5;
+        text-shadow: 0 0 20px rgba(232, 180, 188, 0.2);
+        opacity: 0.95;
+        animation: quoteGlow 4s ease-in-out infinite;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes quoteGlow {
+        0%,
+        100% {
+          text-shadow: 0 0 20px rgba(232, 180, 188, 0.2);
+        }
+        50% {
+          text-shadow: 0 0 28px rgba(255, 182, 193, 0.35);
+        }
+      }
+
+      /* Romantic card */
+      .card {
+        background: linear-gradient(
+          145deg,
+          rgba(255, 240, 245, 0.97) 0%,
+          rgba(255, 228, 235, 0.98) 50%,
+          rgba(255, 248, 250, 0.97) 100%
+        );
+        border-radius: 20px;
+        box-shadow:
+          0 25px 60px rgba(0, 0, 0, 0.4),
+          0 0 0 1px rgba(255, 182, 193, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        padding: clamp(1.5rem, 4vw, 2.5rem);
+        padding-bottom: 2rem;
+        max-width: 420px;
+        min-height: 420px;
+        margin: 0 auto;
+        position: relative;
+        overflow: visible;
+        animation: cardAppear 0.8s ease;
+      }
+
+      @keyframes cardAppear {
+        from {
+          opacity: 0;
+          transform: scale(0.92) translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .card-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(2rem, 6vw, 2.75rem);
+        color: #8b2942;
+        text-align: center;
+        margin-bottom: 0.5rem;
+        letter-spacing: 1px;
+        font-weight: 600;
+        animation: fadeInUp 0.7s ease 0.1s both;
+      }
+
+      .card-subtitle {
+        animation: fadeInUp 0.7s ease 0.15s both;
+        text-align: center;
+        color: #a64d6a;
+        font-size: 0.95rem;
+        margin-bottom: 1.25rem;
+        font-weight: 500;
+      }
+
+      .card-gif {
+        width: 100%;
+        height: 240px;
+        border-radius: 14px;
+        overflow: hidden;
+        margin-bottom: 1.25rem;
+        box-shadow: 0 8px 24px rgba(139, 41, 66, 0.2);
+        border: 2px solid rgba(255, 182, 193, 0.6);
+        animation: gifReveal 0.9s ease 0.2s both;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 240, 245, 0.5);
+      }
+
+      .card-gif img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        vertical-align: middle;
+      }
+
+      @keyframes gifReveal {
+        from {
+          opacity: 0;
+          transform: scale(0.96);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .question {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+        color: #5c2a3a;
+        text-align: center;
+        margin-bottom: 1.5rem;
+        line-height: 1.4;
+        min-height: 2.5rem;
+        font-weight: 600;
+        animation: fadeInUp 0.7s ease 0.25s both;
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        min-height: 56px;
+        padding-top: 0.25rem;
+      }
+
+      .btn {
+        font-family: "Quicksand", sans-serif;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        border-radius: 50px;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+        padding: 0.9rem 1.75rem;
+        font-size: 1.15rem;
+      }
+
+      .btn {
+        animation: btnReady 0.5s ease both;
+      }
+
+      .btn-yes {
+        animation-delay: 0.4s;
+      }
+      .btn-no {
+        animation-delay: 0.5s;
+      }
+
+      .btn.btn-ready:hover {
+        transform: scale(1.06);
+      }
+
+      .btn.btn-ready {
+        animation: none;
+      }
+
+      .btn-no.no-moved:hover {
+        transform: translate(-50%, -50%) scale(1.06);
+      }
+
+      @keyframes btnReady {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .btn-yes {
+        background: linear-gradient(135deg, #c44569, #e84393);
+        color: #fff;
+        box-shadow: 0 4px 20px rgba(196, 69, 105, 0.5);
+        min-width: 110px;
+        max-width: min(320px, 85vw);
+        box-sizing: border-box;
+      }
+
+      .btn-yes:hover {
+        box-shadow: 0 6px 28px rgba(196, 69, 105, 0.6);
+      }
+
+      .btn-no {
+        background: rgba(255, 240, 245, 0.95);
+        color: #6b2035;
+        border: 2px solid rgba(139, 41, 66, 0.55);
+        min-width: 110px;
+        font-weight: 600;
+        transition:
+          left 0.25s ease,
+          top 0.25s ease,
+          transform 0.2s ease;
+        z-index: 5;
+        box-shadow: 0 2px 10px rgba(139, 41, 66, 0.15);
+      }
+
+      .btn-no.no-moved {
+        position: fixed;
+        transform: translate(-50%, -50%);
+      }
+
+      .btn-no:hover {
+        background: rgba(255, 228, 235, 0.98);
+        border-color: rgba(139, 41, 66, 0.6);
+        box-shadow: 0 3px 14px rgba(139, 41, 66, 0.2);
+      }
+
+      /* Success screen */
+      .success {
+        display: none;
+        text-align: center;
+      }
+
+      .success.show {
+        display: block;
+      }
+
+      .success.show .card {
+        animation:
+          successCardIn 0.8s ease both,
+          cardBreathe 4s ease-in-out 1s infinite;
+      }
+
+      .success .card {
+        padding: 2rem;
+      }
+
+      .success .heart-burst {
+        display: flex;
+        justify-content: center;
+        gap: 0.35rem;
+        font-size: 3rem;
+        margin: 0.5rem 0;
+      }
+
+      .success .heart-burst span {
+        display: inline-block;
+        animation: heartBounce 1s ease infinite;
+      }
+
+      .success .heart-burst span:nth-child(1) {
+        animation-delay: 0s;
+      }
+      .success .heart-burst span:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .success .heart-burst span:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .success h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.75rem, 5vw, 2.5rem);
+        color: #8b2942;
+        margin-bottom: 0.75rem;
+        animation: successLineIn 0.6s ease 0.3s both;
+      }
+
+      .success p {
+        color: #a64d6a;
+        font-size: 1.1rem;
+        line-height: 1.5;
+      }
+
+      .success .success-message {
+        font-size: 1.12rem;
+        margin-bottom: 0.25rem;
+        color: #8b2942;
+        animation: successLineIn 0.6s ease 0.45s both;
+      }
+
+      .success .success-extra {
+        font-size: 1.05rem;
+        color: #a64d6a;
+        margin-top: 0.5rem;
+        animation: successLineIn 0.6s ease 0.55s both;
+      }
+
+      .success .final-quote {
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        margin-top: 1rem;
+        font-size: 1.15rem;
+        color: #7d3a52;
+        animation: successLineIn 0.6s ease 0.65s both;
+      }
+
+      .success .screenshot-hint {
+        margin-top: 1.25rem;
+        padding: 0.85rem 1.25rem;
+        background: rgba(139, 41, 66, 0.08);
+        border: 1px dashed rgba(139, 41, 66, 0.35);
+        border-radius: 12px;
+        font-size: 0.95rem;
+        color: #7d3a52;
+        line-height: 1.5;
+        animation: successLineIn 0.6s ease 0.85s both;
+      }
+
+      .success .screenshot-hint strong {
+        color: #8b2942;
+      }
+
+      .success.show .quote-banner p {
+        animation: quoteGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes successCardIn {
+        from {
+          opacity: 0;
+          transform: scale(0.88) translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      @keyframes cardBreathe {
+        0%,
+        100% {
+          box-shadow:
+            0 25px 60px rgba(0, 0, 0, 0.4),
+            0 0 0 1px rgba(255, 182, 193, 0.3);
+        }
+        50% {
+          box-shadow:
+            0 28px 65px rgba(139, 41, 66, 0.25),
+            0 0 0 1px rgba(255, 182, 193, 0.4);
+        }
+      }
+
+      @keyframes successLineIn {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes heartBounce {
+        0%,
+        100% {
+          transform: scale(1) translateY(0);
+        }
+        50% {
+          transform: scale(1.2) translateY(-6px);
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      .burst-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 10;
+        overflow: hidden;
+      }
+
+      .burst-hearts .bh {
+        position: absolute;
+        font-size: 24px;
+        animation: burstUp 2.2s ease-out forwards;
+        opacity: 0;
+      }
+
+      @keyframes burstUp {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(0.3);
+        }
+        15% {
+          opacity: 1;
+          transform: translateY(-30px) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-120px) scale(0.8);
+        }
+      }
+
+      /* Mobile: compact card so it fits without scroll */
+      @media (max-width: 520px) {
+        body {
+          min-height: 100dvh;
+          padding: 0.5rem 0;
+        }
+
+        .container {
+          padding: 0.5rem 0.75rem;
+          max-width: 100%;
+        }
+
+        .quote-banner {
+          margin-bottom: 0.6rem;
+          min-height: 2.2rem;
+        }
+
+        .quote-banner p {
+          font-size: 0.9rem;
+        }
+
+        .card {
+          padding: 1rem 1.1rem;
+          padding-bottom: 1.5rem;
+          border-radius: 16px;
+          max-width: 100%;
+          overflow: visible;
+        }
+
+        .card-title {
+          font-size: 1.6rem;
+          margin-bottom: 0.25rem;
+        }
+
+        .card-subtitle {
+          font-size: 0.85rem;
+          margin-bottom: 0.6rem;
+        }
+
+        .card-gif {
+          height: 160px;
+          margin-bottom: 0.75rem;
+          border-radius: 10px;
+        }
+
+        .card-gif img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .question {
+          font-size: 1.15rem;
+          margin-bottom: 0.9rem;
+          min-height: 2rem;
+        }
+
+        .buttons {
+          gap: 0.85rem;
+          min-height: 50px;
+          padding-top: 0.2rem;
+        }
+
+        .btn {
+          padding: 0.65rem 1.25rem;
+          font-size: 1rem;
+        }
+
+        .success .card {
+          padding: 1rem 1.1rem;
+        }
+
+        .success .heart-burst {
+          font-size: 2.2rem;
+          margin: 0.3rem 0;
+        }
+
+        .success h2 {
+          font-size: 1.5rem;
+          margin-bottom: 0.5rem;
+        }
+
+        .success p,
+        .success .success-message {
+          font-size: 0.95rem;
+        }
+
+        .success .success-extra {
+          font-size: 0.9rem;
+          margin-top: 0.35rem;
+        }
+
+        .success .final-quote {
+          font-size: 0.95rem;
+          margin-top: 0.6rem;
+        }
+
+        .success .screenshot-hint {
+          margin-top: 0.75rem;
+          padding: 0.6rem 0.9rem;
+          font-size: 0.85rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="burstHearts" class="burst-hearts" aria-hidden="true"></div>
+    <div class="hearts">
+      <span class="heart">💕</span>
+      <span class="heart">❤️</span>
+      <span class="heart">💗</span>
+      <span class="heart">💕</span>
+      <span class="heart">❤️</span>
+      <span class="heart">💗</span>
+      <span class="heart">💕</span>
+      <span class="heart">❤️</span>
+      <span class="heart">💗</span>
+    </div>
+
+    <div class="container">
+      <div class="proposal">
+        <div class="quote-banner">
+          <p id="quote">
+            "In you I've found the love of my life and my closest friend."
+          </p>
+        </div>
+
+        <div class="card">
+          <h1 class="card-title">Crush 💕</h1>
+          <p class="card-subtitle">I had to ask you something...</p>
+
+          <div class="card-gif">
+            <img
+              src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUydWk3aWt0YTMydnZzOHE2MHNlcGE1bmpycGI1NjFqZHBxM3RpNGRkYiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/xOvhMKk3EyS1LKQtkK/200.gif"
+              alt="Romantic hearts"
+            />
+          </div>
+
+          <p class="question" id="question">Would you be my Valentine?</p>
+          <div class="buttons">
+            <button class="btn btn-yes" id="btnYes">Yes</button>
+            <button class="btn btn-no" id="btnNo">No</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="success" id="success">
+        <div class="quote-banner success-quote-banner">
+          <p id="successQuote">"You have my heart."</p>
+        </div>
+        <div class="card">
+          <div class="heart-burst">
+            <span>💕</span><span>❤️</span><span>💕</span>
+          </div>
+          <h2>You said yes.</h2>
+          <p class="success-message">
+            I'm so happy. Seriously — you saying yes means everything. Thank
+            you. Happy Valentine's. 💖
+          </p>
+          <p class="success-extra">
+            I can't wait to see you. And to celebrate with you. 💗
+          </p>
+          <p class="final-quote">
+            "The best thing to hold onto in life is each other."
+          </p>
+          <p class="screenshot-hint">
+            <strong>📸 Screenshot this and send it to him</strong> — he's
+            probably waiting by his phone. 💕
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const questionEl = document.getElementById("question");
+      const quoteEl = document.getElementById("quote");
+      const btnYes = document.getElementById("btnYes");
+      const btnNo = document.getElementById("btnNo");
+      const proposalEl = document.querySelector(".proposal");
+      const successEl = document.getElementById("success");
+
+      const romanticQuotes = [
+        '"I\'ve been thinking about you a lot."',
+        '"You have my heart."',
+        '"Every moment with you feels right."',
+        '"I\'d choose you over and over."',
+        '"The best thing to hold onto in life is each other."',
+        '"You\'re my today and all of my tomorrows."',
+        '"With you, I feel like myself."',
+        '"Grow old along with me; the best is yet to be."',
+        '"I\'d rather spend one lifetime with you."',
+        '"You make my heart skip a beat."',
+        '"Where you go, I go."',
+        '"I love who I am when I\'m with you."',
+        "\"You're the loveliest thing I've ever known.\"",
+        '"With you, every day feels like a love story."',
+        '"You\'re my favourite place to be."',
+        '"I never want to stop making you feel special."',
+        '"I smile every time I think of you."',
+        '"You make everything brighter."',
+        '"My heart is yours."',
+        '"I\'m so glad you exist."',
+        '"You\'re the reason I believe in love."',
+        '"I fall for you a little more every day."',
+        '"Your smile is my favourite view."',
+        '"I want to be the one who makes you happy."',
+        '"You feel like home."',
+        '"Loving you is the easiest thing I\'ve ever done."',
+        '"You\'re my favourite hello and my hardest goodbye."',
+        '"I found something real with you."',
+        '"You make ordinary moments feel magical."',
+        "\"I'm yours, and I'm not going anywhere.\"",
+        '"You\'re the best decision I never had to think about."',
+        '"I want to be your safe place."',
+        '"You make my world make sense."',
+        '"Every love song is about you now."',
+        '"I found my person. It\'s you."',
+        "\"You're the dream I didn't know I had.\"",
+        '"With you, I\'m not afraid of forever."',
+        '"You\'re my always."',
+        '"I love the way you make me feel."',
+        '"You\'re worth every risk."',
+        '"My favourite sound is your laugh."',
+        '"I want all your days. And all your nights."',
+        '"You turned my life into something beautiful."',
+      ];
+
+      const followUpQuestions = [
+        "Are you sure? 💕",
+        "Pretty please?",
+        "Think about it one more time...",
+        "Really sure?",
+        "Just once more? 💗",
+        "I had to try again.",
+        "You're the one I've been hoping for. 💖",
+        "You mean so much to me.",
+        "Say yes? Please? 🙏",
+        "I've been wanting to ask you for a while.",
+        "Every time I see you, I smile.",
+        "My heart's set on you. 💕",
+        "You make my days better.",
+        "I'd choose you every time. 💗",
+        "You're my favourite person.",
+        "Life feels better with you in it. 💕",
+        "I think about you all the time.",
+        "You're the best thing in my life.",
+        "Will you be my Valentine? 💖",
+        "I really want to celebrate with you.",
+        "You light me up. 💗",
+        "I feel at home with you.",
+        "You're so special to me. 💕",
+        "One more time? Pretty please? 💖",
+        "You have my whole heart.",
+        "I'm not going anywhere. I just really like you.",
+        "Okay... asking again. 💕",
+        "Still hoping you'll say yes. 💗",
+        "You're worth asking again.",
+        "My heart's still set on you. 💕",
+        "I really like you. A lot. 💖",
+        "Say yes? I'd be so happy. 🙏",
+        "You're the one I want to spend it with. 💗",
+        "Just one more try? 💕",
+        "You make me want to be better. 💖",
+        "I'd love to call you my Valentine. 💗",
+        "Think about us? 💕",
+        "You're unforgettable. 💖",
+        "My favourite part of the day is when I think of you. 💗",
+        "Say yes and make it the best day. 💕",
+        "I'll keep asking with a smile. 💗",
+        "You're the answer to everything. 💕",
+        "Be my Valentine? Please? 💖",
+        "I can't imagine today without you saying yes. 💗",
+        "You're the one. I mean it. 💕",
+        "One more chance? My heart is asking. 💖",
+        "You deserve all the love. Starting with mine. 💗",
+        "Say yes. I'll make it worth it. 💕",
+        "You're already in my heart. Say yes? 💖",
+        "I want to be yours. 💗",
+        "Today's the day. Say yes? 💕",
+        "You're perfect. And I really want you to say yes. 💖",
+        "My heart picked you. 💗",
+        "Just yes. That's all I need. 💕",
+        "You're the love I've been waiting for. 💖",
+        "Say yes and I'll never stop making you feel loved. 💗",
+        "You're it for me. 💕",
+        "Be mine? Pretty please? 💖",
+        "I'm here. I'm yours. Say yes? 💗",
+      ];
+
+      let noCount = 0;
+      const baseFontSize = 1.15;
+      const sizeGrowth = 0.32;
+      const maxGrowthClicks = 8;
+
+      function setRandomQuote() {
+        quoteEl.textContent =
+          romanticQuotes[Math.floor(Math.random() * romanticQuotes.length)];
+      }
+
+      setRandomQuote();
+
+      setTimeout(() => {
+        btnYes.classList.add("btn-ready");
+        btnNo.classList.add("btn-ready");
+      }, 1100);
+
+      const burstHearts = ["💕", "❤️", "💗", "💖", "💕", "❤️"];
+      const burstEl = document.getElementById("burstHearts");
+
+      function triggerBurst() {
+        burstEl.innerHTML = "";
+        for (let i = 0; i < 14; i++) {
+          const h = document.createElement("span");
+          h.className = "bh";
+          h.textContent = burstHearts[i % burstHearts.length];
+          h.style.left = 15 + Math.random() * 70 + "%";
+          h.style.top = 50 + Math.random() * 30 + "%";
+          h.style.animationDelay = Math.random() * 0.4 + "s";
+          burstEl.appendChild(h);
+        }
+        setTimeout(() => {
+          burstEl.innerHTML = "";
+        }, 2500);
+      }
+
+      btnYes.addEventListener("click", () => {
+        triggerBurst();
+        proposalEl.style.display = "none";
+        successEl.classList.add("show");
+      });
+
+      function moveNoButton() {
+        btnNo.classList.add("no-moved");
+        const left = 8 + Math.random() * 84;
+        const top = 25 + Math.random() * 60;
+        btnNo.style.left = left + "%";
+        btnNo.style.top = top + "%";
+      }
+
+      btnNo.addEventListener("click", () => {
+        noCount++;
+
+        const questionIndex = Math.min(
+          noCount - 1,
+          followUpQuestions.length - 1,
+        );
+        questionEl.textContent = followUpQuestions[questionIndex];
+
+        setRandomQuote();
+
+        const growth = Math.min(noCount, maxGrowthClicks);
+        const newSize = baseFontSize + growth * sizeGrowth;
+        const newPadding = 0.9 + growth * 0.35;
+        btnYes.style.fontSize = `${newSize}rem`;
+        btnYes.style.padding = `${newPadding}rem ${newPadding * 1.9}rem`;
+        btnYes.style.minWidth = `${Math.min(110 + growth * 22, 300)}px`;
+
+        if (noCount >= 2) {
+          setTimeout(moveNoButton, 180);
+        }
+      });
+    </script>
+  </body>
+</html>
